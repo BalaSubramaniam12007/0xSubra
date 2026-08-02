@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Obsidian Blueprint Design Tokens ─────────────────────────────────────── */
+@theme inline {
+  /* Fonts */
+  --font-sans:    var(--font-geist);
+  --font-body:    var(--font-inter);
+  --font-mono:    var(--font-jetbrains-mono);
+  --font-heading: var(--font-geist);
+
+  /* Surface tiers — monochromatic depth via tonal layering */
+  --color-background:               #131313;
+  --color-surface:                  #131313;
+  --color-surface-dim:              #131313;
+  --color-surface-bright:           #393939;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low:    #1b1b1b;
+  --color-surface-container:        #1f1f1f;
+  --color-surface-container-high:   #2a2a2a;
+  --color-surface-container-highest:#353535;
+
+  /* Text */
+  --color-foreground:         #e2e2e2;
+  --color-on-surface:         #e2e2e2;
+  --color-on-surface-variant: #bdc8d2;
+  --color-text-primary:       #ffffff;
+  --color-text-secondary:     #a1a1aa;
+
+  /* Borders — structural, no shadows */
+  --color-border:        #1f1f1f;
+  --color-border-subtle: #1f1f1f;
+  --color-outline:       #87929c;
+  --color-outline-variant: #3e4851;
+
+  /* Primary / accent */
+  --color-primary:            #8bceff;
+  --color-on-primary:         #00344e;
+  --color-primary-container:  #00b2ff;
+  --color-accent-electric:    #00b2ff;
+
+  /* Semantic */
+  --color-secondary:           #c8c6c5;
+  --color-on-secondary:        #313030;
+  --color-secondary-container: #474746;
+  --color-muted:               #1f1f1f;
+  --color-muted-foreground:    #87929c;
+  --color-card:                #1f1f1f;
+  --color-card-foreground:     #e2e2e2;
+  --color-popover:             #1b1b1b;
+  --color-popover-foreground:  #e2e2e2;
+  --color-destructive:         #ffb4ab;
+  --color-error:               #ffb4ab;
+  --color-error-container:     #93000a;
+
+  /* Ring / input */
+  --color-ring:  #3e4851;
+  --color-input: #1f1f1f;
+
+  /* Radii — geometric, not bubbly */
+  --radius:     0.5rem;
+  --radius-sm:  0.25rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Sidebar (keeps shadcn happy) */
+  --color-sidebar:                    #1b1b1b;
+  --color-sidebar-foreground:         #e2e2e2;
+  --color-sidebar-primary:            #8bceff;
+  --color-sidebar-primary-foreground: #00344e;
+  --color-sidebar-accent:             #2a2a2a;
+  --color-sidebar-accent-foreground:  #e2e2e2;
+  --color-sidebar-border:             #1f1f1f;
+  --color-sidebar-ring:               #3e4851;
+
+  /* Charts */
+  --color-chart-1: #8bceff;
+  --color-chart-2: #c8c6c5;
+  --color-chart-3: #87929c;
+  --color-chart-4: #3e4851;
+  --color-chart-5: #353535;
+}
+
+/* ─── Light Mode Override ───────────────────────────────────────────────────── */
+/* The design spec: light mode inverts to crisp white + black, keeps Electric Blue */
+:root:not(.dark) {
+  --color-background:               #ffffff;
+  --color-surface:                  #ffffff;
+  --color-surface-container-lowest: #f5f5f5;
+  --color-surface-container-low:    #f0f0f0;
+  --color-surface-container:        #ebebeb;
+  --color-surface-container-high:   #e0e0e0;
+  --color-surface-container-highest:#d6d6d6;
+  --color-foreground:         #131313;
+  --color-on-surface:         #131313;
+  --color-on-surface-variant: #454545;
+  --color-text-primary:       #000000;
+  --color-text-secondary:     #525252;
+  --color-border:        #e5e5e5;
+  --color-border-subtle: #e5e5e5;
+  --color-outline:       #6b7280;
+  --color-outline-variant: #d1d5db;
+  --color-muted:             #f0f0f0;
+  --color-muted-foreground:  #6b7280;
+  --color-card:              #f5f5f5;
+  --color-card-foreground:   #131313;
+  --color-popover:           #ffffff;
+  --color-popover-foreground:#131313;
+  --color-ring:  #d1d5db;
+  --color-input: #e5e5e5;
+  --color-sidebar:                    #f5f5f5;
+  --color-sidebar-foreground:         #131313;
+  --color-sidebar-primary:            #006492;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent:             #e0e0e0;
+  --color-sidebar-accent-foreground:  #131313;
+  --color-sidebar-border:             #e5e5e5;
+  --color-sidebar-ring:               #d1d5db;
+}
+
+/* ─── Base Layer ────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    /* Geist for all sans text by default */
+    font-family: var(--font-geist), var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overscroll-behavior: none;
+  }
+
+  /* Minimal scrollbar — doesn't distract from content */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-container-high);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+  }
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────────────────── */
+@layer utilities {
+  /* Label caps — JetBrains Mono, 12px, uppercase, 0.05em tracking */
+  .font-label-caps {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* Code style — JetBrains Mono, 14px */
+  .font-code {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* Display heading — Geist, tight tracking */
+  .font-display {
+    font-family: var(--font-geist), system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  /* Body — Inter for reading */
+  .font-body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  /* Electric blue accent text */
+  .text-accent-electric {
+    color: var(--color-accent-electric);
+  }
+
+  /* Dot pulse animation for the activity map */
+  .map-dot-active {
+    animation: map-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes map-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.6); opacity: 0.5; }
+  }
+}
+
+/* ─── Highlight.js Dark Syntax Colors (Obsidian Blueprint) ─────────────────── */
+.hljs {
+  color: #e2e2e2;
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #ff7b72;
+  font-weight: 500;
+}
+.hljs-string,
+.hljs-title,
+.hljs-section,
+.hljs-attribute,
+.hljs-literal,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-addition {
+  color: #a5d6ff;
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion,
+.hljs-meta {
+  color: #8b949e;
+  font-style: italic;
+}
+.hljs-number,
+.hljs-regexp,
+.hljs-link {
+  color: #79c0ff;
+}
+.hljs-function,
+.hljs-name,
+.hljs-symbol,
+.hljs-bullet {
+  color: #d2a8ff;
+}
+.hljs-variable,
+.hljs-params {
+  color: #ffa657;
+}
